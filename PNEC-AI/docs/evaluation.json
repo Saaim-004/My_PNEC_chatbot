@@ -1,0 +1,193 @@
+{
+  "cases": 42,
+  "covered": 31,
+  "uncovered": 11,
+  "exact_alias_overlap": 0,
+  "systems": {
+    "question_tfidf": {
+      "correct_answers": 15,
+      "raw_top1": 15,
+      "raw_top3": 21,
+      "uncovered_abstained": 0,
+      "correct_decisions": 15,
+      "category_macro_f1": null,
+      "median_ms": 0.3,
+      "p95_ms": 0.5,
+      "errors": [
+        {
+          "query": "Which road is PNEC on in Karachi?",
+          "expected": "2",
+          "returned": "1"
+        },
+        {
+          "query": "Which university is PNEC affiliated with?",
+          "expected": "3",
+          "returned": "95"
+        },
+        {
+          "query": "What year was this college set up?",
+          "expected": "4",
+          "returned": "32"
+        },
+        {
+          "query": "Do you know the registrar's telephone?",
+          "expected": "19|413",
+          "returned": "223"
+        },
+        {
+          "query": "What percentage attendance do exams require?",
+          "expected": "37|169|170|171",
+          "returned": "335"
+        },
+        {
+          "query": "Libary opening hrs on Saturday?",
+          "expected": "332|333|334|87",
+          "returned": "86"
+        },
+        {
+          "query": "Can you give directions to the library building?",
+          "expected": "85|520|521|522|523",
+          "returned": "339"
+        },
+        {
+          "query": "How many books may a PG student check out?",
+          "expected": "89|137",
+          "returned": "523"
+        },
+        {
+          "query": "Library shaam ko kab band hoti hai?",
+          "expected": "86|329|330|331",
+          "returned": "339"
+        },
+        {
+          "query": "Where should I send a request for hostel allotment?",
+          "expected": "84",
+          "returned": "194"
+        },
+        {
+          "query": "Hostel ke charges kitne hain?",
+          "expected": "536|562",
+          "returned": "538"
+        },
+        {
+          "query": "Who heads CS at the Karachi campus?",
+          "expected": "62|115",
+          "returned": "71"
+        },
+        {
+          "query": "Can I attempt NET twice in different series?",
+          "expected": "74|212|441|442|443",
+          "returned": "532"
+        },
+        {
+          "query": "How much does one entry test attempt cost?",
+          "expected": "220",
+          "returned": "212"
+        },
+        {
+          "query": "How is my test score weighted in the admission aggregate?",
+          "expected": "214|215|429|430|431",
+          "returned": "213"
+        },
+        {
+          "query": "BSCS ki semester fee kya hai?",
+          "expected": "228|447|448|449",
+          "returned": "255"
+        },
+        {
+          "query": "Can I bring my pet cat to the library?",
+          "expected": "-",
+          "returned": "339"
+        },
+        {
+          "query": "What is the student Wi-Fi password?",
+          "expected": "-",
+          "returned": "586"
+        },
+        {
+          "query": "Can you check my bank balance?",
+          "expected": "-",
+          "returned": "144"
+        },
+        {
+          "query": "Can I study aerospace engineering here?",
+          "expected": "-",
+          "returned": "121"
+        },
+        {
+          "query": "Who is the faculty member teaching thermodynamics?",
+          "expected": "-",
+          "returned": "265"
+        },
+        {
+          "query": "Can you predict my chances of admission with 155 marks?",
+          "expected": "-",
+          "returned": "428"
+        },
+        {
+          "query": "Who won the last cricket world cup?",
+          "expected": "-",
+          "returned": "154"
+        },
+        {
+          "query": "What is on the canteen menu today?",
+          "expected": "-",
+          "returned": "553"
+        },
+        {
+          "query": "Show me the hostel waiting list with student names",
+          "expected": "-",
+          "returned": "271"
+        },
+        {
+          "query": "Can the university help me get a visa for Canada?",
+          "expected": "-",
+          "returned": "107"
+        },
+        {
+          "query": "What is the cost of a new laptop?",
+          "expected": "-",
+          "returned": "469"
+        }
+      ]
+    },
+    "lexical": {
+      "correct_answers": 28,
+      "raw_top1": 29,
+      "raw_top3": 31,
+      "uncovered_abstained": 11,
+      "correct_decisions": 39,
+      "category_macro_f1": 0.912,
+      "median_ms": 1.8,
+      "p95_ms": 2.3,
+      "errors": [
+        {
+          "query": "Which road is PNEC on in Karachi?",
+          "expected": "2",
+          "returned": "-"
+        },
+        {
+          "query": "My student ID card is missing. What should I do?",
+          "expected": "591",
+          "returned": "590"
+        },
+        {
+          "query": "Which areas are covered by the bus service?",
+          "expected": "96|505|506|507",
+          "returned": "94"
+        }
+      ]
+    },
+    "hybrid": {
+      "correct_answers": 31,
+      "raw_top1": 31,
+      "raw_top3": 31,
+      "uncovered_abstained": 11,
+      "correct_decisions": 42,
+      "category_macro_f1": 0.912,
+      "median_ms": 91.2,
+      "p95_ms": 125.8,
+      "errors": []
+    }
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "cases": 26,
+  "covered": 17,
+  "uncovered": 9,
+  "exact_alias_overlap": 0,
+  "systems": {
+    "question_tfidf": {
+      "correct_answers": 7,
+      "raw_top1": 7,
+      "raw_top3": 10,
+      "uncovered_abstained": 0,
+      "correct_decisions": 7,
+      "category_macro_f1": null,
+      "median_ms": 0.3,
+      "p95_ms": 0.6,
+      "errors": [
+        {
+          "query": "I misplaced my PNEC identity card yesterday",
+          "expected": "591",
+          "returned": "590"
+        },
+        {
+          "query": "Do library hours change before finals?",
+          "expected": "335|336|337",
+          "returned": "329"
+        },
+        {
+          "query": "Is there a limit on the number of books I can take home?",
+          "expected": "89|137",
+          "returned": "523"
+        },
+        {
+          "query": "Where should I go to photocopy my notes?",
+          "expected": "584|585",
+          "returned": "93"
+        },
+        {
+          "query": "Can new students become members of a society?",
+          "expected": "573",
+          "returned": "579"
+        },
+        {
+          "query": "Bus ka monthly kiraya kitna hai?",
+          "expected": "97",
+          "returned": "551"
+        },
+        {
+          "query": "Is MSDS available here?",
+          "expected": "8",
+          "returned": "85"
+        },
+        {
+          "query": "How can I request financial assistance during my application?",
+          "expected": "237",
+          "returned": "234"
+        },
+        {
+          "query": "How much is BS computer science per semester for Pakistani students?",
+          "expected": "228|447|448|449",
+          "returned": "120"
+        },
+        {
+          "query": "Do I pay a fine for missing a tuition payment?",
+          "expected": "564",
+          "returned": "231"
+        },
+        {
+          "query": "What's today's lunch special in the cafeteria?",
+          "expected": "-",
+          "returned": "525"
+        },
+        {
+          "query": "Who are the top ten students in the CS department?",
+          "expected": "-",
+          "returned": "115"
+        },
+        {
+          "query": "When is the next shuttle leaving campus?",
+          "expected": "-",
+          "returned": "101"
+        },
+        {
+          "query": "What is my test registration number?",
+          "expected": "-",
+          "returned": "98"
+        },
+        {
+          "query": "Do electrical engineers get guaranteed jobs after graduation?",
+          "expected": "-",
+          "returned": "65"
+        },
+        {
+          "query": "What is the highest paid major in Karachi?",
+          "expected": "-",
+          "returned": "49"
+        },
+        {
+          "query": "Tell me the current closing aggregate for BSCS",
+          "expected": "-",
+          "returned": "86"
+        },
+        {
+          "query": "Which hostel room was I assigned to?",
+          "expected": "-",
+          "returned": "541"
+        },
+        {
+          "query": "Can you guarantee that I will pass my exams?",
+          "expected": "-",
+          "returned": "335"
+        }
+      ]
+    },
+    "lexical": {
+      "correct_answers": 15,
+      "raw_top1": 15,
+      "raw_top3": 16,
+      "uncovered_abstained": 8,
+      "correct_decisions": 23,
+      "category_macro_f1": 0.644,
+      "median_ms": 2.0,
+      "p95_ms": 2.9,
+      "errors": [
+        {
+          "query": "How can I request financial assistance during my application?",
+          "expected": "237",
+          "returned": "479"
+        },
+        {
+          "query": "How much is BS computer science per semester for Pakistani students?",
+          "expected": "228|447|448|449",
+          "returned": "-"
+        },
+        {
+          "query": "What's today's lunch special in the cafeteria?",
+          "expected": "-",
+          "returned": "528"
+        }
+      ]
+    },
+    "hybrid": {
+      "correct_answers": 17,
+      "raw_top1": 17,
+      "raw_top3": 17,
+      "uncovered_abstained": 9,
+      "correct_decisions": 26,
+      "category_macro_f1": 0.644,
+      "median_ms": 84.3,
+      "p95_ms": 120.4,
+      "errors": []
+    }
+  }
+}

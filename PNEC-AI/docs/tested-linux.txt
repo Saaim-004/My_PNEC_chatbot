@@ -1,0 +1,14 @@
+# Key versions used in Linux tests with Python 3.12. Install requirements.txt for the app.
+numpy==2.3.5
+scipy==1.17.0
+scikit-learn==1.8.0
+threadpoolctl==3.6.0
+rapidfuzz==3.14.7
+snowballstemmer==3.2.1
+streamlit==1.68.0
+onnxruntime==1.32.0
+tokenizers==0.23.3
+opencv-python-headless==4.14.0.94
+Pillow==13.0.0
+rapidocr==3.10.1
+pandas==2.2.3

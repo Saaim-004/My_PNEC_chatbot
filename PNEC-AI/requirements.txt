@@ -1,0 +1,8 @@
+# Tested on 64-bit CPython 3.12. The default install includes local chat and OCR.
+-r requirements-core.txt
+streamlit>=1.52,<2
+onnxruntime>=1.20,<2
+tokenizers>=0.21,<0.24
+opencv-python-headless>=4.10,<5
+Pillow>=11.1,<14
+rapidocr==3.10.1
