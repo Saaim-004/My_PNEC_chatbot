@@ -213,6 +213,10 @@ def _expand_tokens(tokens):
 
 
 _PHRASE_ALIASES = (
+    (re.compile(r"\b(?:who|where|how)\s+(?:can|do|should)\s+i\s+call\b", re.IGNORECASE), "contact phone number"),
+    (re.compile(r"\b(?:last|final)\s+date\b", re.IGNORECASE), "deadline"),
+    (re.compile(r"\bdue\s+date\b", re.IGNORECASE), "deadline"),
+    (re.compile(r"\bby\s+when\b", re.IGNORECASE), "deadline"),
     (re.compile(r"\bb\.?s\.?\s+c\.?s\.?\b", re.IGNORECASE), "bs computer science"),
     (re.compile(r"\bb\.?s\.?\s+computer\s+science\b", re.IGNORECASE), "bs computer science"),
     (re.compile(r"\bm\.?s\.?\s+c\.?s\.?\b", re.IGNORECASE), "ms computer science"),

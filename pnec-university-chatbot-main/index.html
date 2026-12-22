@@ -442,6 +442,41 @@
     .message.assistant {
       align-self: flex-start;
       align-items: flex-start;
+      flex-direction: row;
+      gap: 8px;
+    }
+
+    .message-content {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .message-avatar {
+      width: 28px;
+      height: 28px;
+      flex: 0 0 28px;
+      margin-top: 2px;
+      object-fit: contain;
+    }
+
+    .cursor-robot {
+      position: fixed;
+      z-index: 20;
+      top: 0;
+      left: 0;
+      width: 42px;
+      height: 42px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate3d(-60px, -60px, 0);
+      transition: opacity 140ms ease;
+      will-change: transform;
+    }
+
+    .cursor-robot.is-visible {
+      opacity: 1;
     }
 
     .message-bubble {
@@ -863,6 +898,12 @@
         transition-duration: 0.01ms !important;
       }
     }
+
+    @media (hover: none) and (pointer: coarse) {
+      .cursor-robot {
+        display: none;
+      }
+    }
   </style>
 </head>
 <body>
@@ -959,6 +1000,7 @@
       <p class="disclaimer">AskNUST can make mistakes. Verify important info with the official NUST PNEC office.</p>
     </footer>
   </div>
+  <img class="cursor-robot" id="cursor-robot" alt="" aria-hidden="true">
 
   <script>
     const form = document.querySelector("#chat-form");
@@ -978,6 +1020,20 @@
     const autocompleteList = document.querySelector("#autocomplete-list");
     const welcome = document.querySelector("#welcome");
     const conversation = document.querySelector("#conversation");
+    const cursorRobot = document.querySelector("#cursor-robot");
+    const robotAvatar = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+        <g fill="none" stroke="#03508b" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+          <path d="M32 12V7"/><circle cx="32" cy="5" r="2" fill="#4ba6da"/>
+          <rect x="12" y="14" width="40" height="36" rx="11" fill="#e8f4fb"/>
+          <path d="M12 29H7v11h5m40-11h5v11h-5M23 50v6m18-6v6"/>
+          <circle cx="24" cy="30" r="3" fill="#03508b"/><circle cx="40" cy="30" r="3" fill="#03508b"/>
+          <path d="M24 40c4 4 12 4 16 0"/>
+        </g>
+      </svg>`
+    );
+    cursorRobot.src = robotAvatar;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const conversationHistory = [];
     const conversationMessages = [];
     const historyStorageKey = "asknust.chat-history.v1";
@@ -991,6 +1047,12 @@
     let selectedFile = null;
     let suggestionTimer = null;
     let suggestionController = null;
+    let robotAnimationFrame = 0;
+    let robotTargetX = 0;
+    let robotTargetY = 0;
+    let robotX = 0;
+    let robotY = 0;
+    let robotPositioned = false;
     const maxFileBytes = 8 * 1024 * 1024;
     const supportedFileTypes = new Set([
       "application/pdf",
@@ -1209,6 +1271,45 @@
       });
     }
 
+    function animateCursorRobot() {
+      robotX += (robotTargetX - robotX) * 0.22;
+      robotY += (robotTargetY - robotY) * 0.22;
+      cursorRobot.style.transform = `translate3d(${robotX}px, ${robotY}px, 0)`;
+      if (Math.abs(robotTargetX - robotX) > 0.5 || Math.abs(robotTargetY - robotY) > 0.5) {
+        robotAnimationFrame = requestAnimationFrame(animateCursorRobot);
+      } else {
+        robotX = robotTargetX;
+        robotY = robotTargetY;
+        cursorRobot.style.transform = `translate3d(${robotX}px, ${robotY}px, 0)`;
+        robotAnimationFrame = 0;
+      }
+    }
+
+    function followCursor(event) {
+      if (event.pointerType !== "mouse") return;
+      robotTargetX = Math.max(0, Math.min(event.clientX + 18, window.innerWidth - 42));
+      robotTargetY = Math.max(0, Math.min(event.clientY + 18, window.innerHeight - 42));
+      cursorRobot.classList.add("is-visible");
+
+      if (!robotPositioned || reducedMotion) {
+        robotX = robotTargetX;
+        robotY = robotTargetY;
+        robotPositioned = true;
+        cursorRobot.style.transform = `translate3d(${robotX}px, ${robotY}px, 0)`;
+      } else if (!robotAnimationFrame) {
+        robotAnimationFrame = requestAnimationFrame(animateCursorRobot);
+      }
+    }
+
+    function hideCursorRobot() {
+      cursorRobot.classList.remove("is-visible");
+      robotPositioned = false;
+    }
+
+    document.addEventListener("pointermove", followCursor);
+    document.documentElement.addEventListener("pointerleave", hideCursorRobot);
+    window.addEventListener("blur", hideCursorRobot);
+
     function addMessage(role, text) {
       const message = document.createElement("article");
       message.className = `message ${role}`;
@@ -1222,7 +1323,19 @@
       time.dateTime = new Date().toISOString();
       time.textContent = currentTime();
 
-      message.append(bubble, time);
+      if (role === "assistant") {
+        const avatar = document.createElement("img");
+        avatar.className = "message-avatar";
+        avatar.src = robotAvatar;
+        avatar.alt = "AskNUST robot";
+
+        const content = document.createElement("div");
+        content.className = "message-content";
+        content.append(bubble, time);
+        message.append(avatar, content);
+      } else {
+        message.append(bubble, time);
+      }
       conversation.append(message);
       conversationMessages.push({ role, content: text });
       scrollToLatest();
@@ -1256,7 +1369,7 @@
         }
         disclosure.append(card);
       });
-      message.append(disclosure);
+      message.querySelector(".message-content").append(disclosure);
     }
 
     function hideAutocomplete() {

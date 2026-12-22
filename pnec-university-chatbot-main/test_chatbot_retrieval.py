@@ -269,6 +269,27 @@ class ChatbotRetrievalTests(unittest.TestCase):
             "black",
         )
 
+    def test_contact_and_deadline_phrasing_normalizes_to_retrieval_terms(self):
+        contact_query = normalize_query(
+            "Who do I call about library books?",
+            chatbot.vocab,
+        )
+        deadline_query = normalize_query(
+            "When is the last date to submit an application?",
+            chatbot.vocab,
+        )
+
+        self.assertIn("contact phone number", contact_query)
+        self.assertIn("library book", contact_query)
+        self.assertIn("deadline", deadline_query)
+
+    def test_plain_language_library_contact_query_finds_phone_number(self):
+        results = self.retrieve("Who do I call about library books?")
+
+        self.assertTrue(results)
+        self.assertIn("call the PNEC library", results[0]["question"])
+        self.assertIn("phone number", results[0]["answer"].casefold())
+
     def test_retrieval_benchmark_reports_rank_and_rejection_metrics(self):
         chatbot.clear_retrieval_cache()
         positives = [
